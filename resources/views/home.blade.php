@@ -25,11 +25,16 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            @foreach($events as $event)
-            <x-user.event-card :title="$event->judul" :date="$event->tanggal_waktu" :location="$event->lokasi"
-                :price="$event->tikets_min_harga" :image="$event->gambar" />
-            @endforeach
-        </div>
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+	@foreach($events as $event)
+		<x-user.event-card 
+			:title="$event->judul" 
+			:date="$event->tanggal_waktu" 
+			:location="$event->lokasi"
+			:price="$event->tikets_min_harga" 
+			:image="$event->gambar" 
+			:href="route('events.show', $event)" />
+	@endforeach
+</div>
     </section>
 </x-layouts.app>
