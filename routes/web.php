@@ -9,11 +9,17 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\User\EventController as UserEventController;
 use App\Http\Controllers\User\HomeController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\User\OrderController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-// Halaman publik untuk user
+// events
 Route::get('/events/{event}', [UserEventController::class, 'show'])->name('events.show');
+
+//orders
+Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
 Route::middleware('auth')->group(function () {
     Route::redirect('/dashboard', '/admin')->name('dashboard');
