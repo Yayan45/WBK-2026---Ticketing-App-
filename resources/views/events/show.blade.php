@@ -15,10 +15,7 @@
       <div class="lg:col-span-2">
         <div class="shadow card bg-base-100">
           <figure>
-            <img src="{{ $event->gambar
-      ? asset('storage/' . $event->gambar)
-      : 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp'
-  }}" alt="{{ $event->judul }}" class="object-cover w-full h-96" />
+<img src="{{ $event->gambar_url }}" alt="{{ $event->judul }}" class="object-cover w-full h-96" />
           </figure>
           <div class="card-body">
             <div class="flex items-start justify-between gap-4">
@@ -98,7 +95,7 @@
           </div>
 
           @auth
-            <button id="checkoutButton" class="btn btn-primary !bg-blue-900 text-white btn-block mt-6" onclick="openCheckout()" disabled>Checkout</button>
+            <button id="checkoutButton" class="btn btn-primary bg-blue-900! text-white btn-block mt-6" onclick="openCheckout()" disabled>Checkout</button>
           @else
             <a href="{{ route('login') }}" class="mt-6 text-white btn btn-primary btn-block">Login untuk Checkout</a>
           @endauth
@@ -117,6 +114,15 @@
           </div>
 
           <div class="divider"></div>
+          <label for="tipePembayaran" class="block font-bold">Tipe Pembayaran</label>
+          <select id="tipePembayaran" class="w-full select select-bordered">
+            <option value="">-- Pilih tipe pembayaran --</option>
+            @foreach($tipePembayarans as $tipe)
+              <option value="{{ $tipe->id }}">{{ $tipe->nama }}</option>
+            @endforeach
+          </select>
+
+          <div class="divider"></div>
           <div class="flex items-center justify-between">
             <span class="font-bold">Total</span>
             <span class="text-lg font-bold" id="modalTotal">Rp 0</span>
@@ -125,7 +131,7 @@
 
         <div class="modal-action">
           <button class="btn">Tutup</button>
-          <button type="button" class="btn btn-primary px-4 !bg-blue-900 text-white" id="confirmCheckout">Konfirmasi</button>
+          <button type="button" class="btn btn-primary px-4 bg-blue-900! text-white" id="confirmCheckout">Konfirmasi</button>
         </div>
       </form>
     </dialog>
@@ -268,7 +274,15 @@
       if (items.length === 0) {
         alert('Tidak ada tiket dipilih');
         btn.removeAttribute('disabled');
-        btn.textContent = 'Konfirmasi (placeholder)';
+        btn.textContent = 'Konfirmasi';
+        return;
+      }
+
+      const tipePembayaranId = document.getElementById('tipePembayaran').value;
+      if (!tipePembayaranId) {
+        alert('Pilih tipe pembayaran terlebih dahulu');
+        btn.removeAttribute('disabled');
+        btn.textContent = 'Konfirmasi';
         return;
       }
 
@@ -280,7 +294,7 @@
             'Accept': 'application/json',
             'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
           },
-          body: JSON.stringify({ event_id: {{ $event->id }}, items })
+          body: JSON.stringify({ event_id: {{ $event->id }}, tipe_pembayaran_id: tipePembayaranId, items })
         });
 
         if (!res.ok) {
@@ -295,7 +309,7 @@
         console.log(err);
         alert('Terjadi kesalahan saat memproses pesanan: ' + err.message);
         btn.removeAttribute('disabled');
-        btn.textContent = 'Konfirmasi (placeholder)';
+        btn.textContent = 'Konfirmasi';
       }
     });
 

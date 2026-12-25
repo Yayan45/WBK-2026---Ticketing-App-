@@ -11,13 +11,12 @@
       <div class="lg:flex ">
         <div class="p-4 lg:w-1/3">
           <img
-            src="{{ $order->event?->gambar ? asset($order->event->gambar) : 'https://img.daisyui.com/images/stock/photo-1606107557195-0e29a4b5b4aa.webp' }}"
+            src="{{ $order->event?->gambar_url ?? asset('images/konser.jpeg') }}"
             alt="{{ $order->event?->judul ?? 'Event' }}" class="object-cover w-full mb-2" />
           <h2 class="text-lg font-semibold">{{ $order->event?->judul ?? 'Event' }}</h2>
           <p class="mt-1 text-sm text-gray-500">{{ $order->event?->lokasi ?? '' }}</p>
         </div>
         <div class="card-body lg:w-2/3">
-
 
           <div class="space-y-3">
             @foreach($order->detailOrders as $d)
@@ -36,13 +35,18 @@
           <div class="divider"></div>
 
           <div class="flex items-center justify-between">
+            <span class="font-bold">Tipe Pembayaran</span>
+            <span>{{ $order->tipePembayaran?->nama ?? '-' }}</span>
+          </div>
+
+          <div class="flex items-center justify-between">
             <span class="font-bold">Total</span>
             <span class="text-lg font-bold">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</span>
-
           </div>
         </div>
       </div>
     </div>
+
     <div class="mt-6">
       <a href="{{ route('orders.index') }}" class="text-white btn btn-primary">Kembali ke Riwayat Pembelian</a>
     </div>
