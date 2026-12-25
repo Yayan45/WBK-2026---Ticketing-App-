@@ -36,6 +36,11 @@
           <div class="divider"></div>
 
           <div class="flex items-center justify-between">
+            <span class="font-bold">Tipe Pembayaran</span>
+            <span>{{ $order->tipePembayaran?->nama ?? '-' }}</span>
+          </div>
+
+          <div class="flex items-center justify-between">
             <span class="font-bold">Total</span>
             <span class="text-lg font-bold">Rp {{ number_format($order->total_harga, 0, ',', '.') }}</span>
 

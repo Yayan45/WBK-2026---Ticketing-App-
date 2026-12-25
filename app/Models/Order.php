@@ -19,7 +19,13 @@ class Order extends Model
         'event_id',
         'order_date',
         'total_harga',
+        'tipe_pembayaran_id',
     ];
+    // SOAL 1
+    public function tipePembayaran()
+    {
+        return $this->belongsTo(TipePembayaran::class);
+    }
 
     public function user()
     {

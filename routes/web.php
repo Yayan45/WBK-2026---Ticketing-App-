@@ -10,6 +10,7 @@ use App\Http\Controllers\User\EventController as UserEventController;
 use App\Http\Controllers\User\HomeController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\User\OrderController;
+use App\Http\Controllers\Admin\TipePembayaranController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -34,6 +35,10 @@ Route::middleware('auth')->group(function () {
         Route::resource('categories', CategoryController::class);
         Route::resource('events', EventController::class);
         Route::resource('tickets', TiketController::class);
+                Route::resource('payment-types', TipePembayaranController::class)
+            ->only(['index', 'store', 'update', 'destroy'])
+            ->parameters(['payment-types' => 'tipePembayaran']);
+
 
         Route::get('/histories', [HistoriesController::class, 'index'])->name('histories.index');
         Route::get('/histories/{id}', [HistoriesController::class, 'show'])->name('histories.show');

@@ -40,6 +40,17 @@
 	</a>
 </li>
 
+<!-- Tipe Pembayaran item -->
+<li class="{{ request()->routeIs('admin.payment-types.*') ? 'bg-gray-200 rounded-lg' : '' }}">
+	<a href="{{ route('admin.payment-types.index') }}" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="Tipe Pembayaran">
+		<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+			<rect x="2" y="5" width="20" height="14" rx="2"></rect>
+			<path d="M2 10h20"></path>
+		</svg>
+		<span class="is-drawer-close:hidden">Tipe Pembayaran</span>
+	</a>
+</li>
+
 <!-- History item -->
 <li class="{{ request()->routeIs('admin.histories.*') ? 'bg-gray-200 rounded-lg' : '' }}">
 	<a href="{{ route('admin.histories.index') }}" class="is-drawer-close:tooltip is-drawer-close:tooltip-right" data-tip="History">
